@@ -7,7 +7,7 @@
     <meta name="description" content="Data stories, music, and creative exploration by Sanket Dutta." />
     <style>
       @font-face { font-family: "Slant Test"; src: url("Fonts/slant-test.woff2") format("woff2"); font-style: oblique -15deg 15deg; }
-      :root { --body-size: clamp(1rem, min(1.5vw, 2.4vh), 1.2rem); --headline-size: clamp(2rem, min(4.5vw, 7.2vh), 4.8rem); --rail-text-size: clamp(1.5rem, min(3vw, 4.8vh), 3rem); --rail-width: calc(1.25 * var(--rail-text-size)); color-scheme: dark; font-family: "Slant Test", ui-sans-serif, system-ui, sans-serif; }
+      :root { --background: black; --text: antiquewhite; --data: steelblue; --music: crimson; --body-size: clamp(1rem, min(1.5vw, 2.4vh), 1.2rem); --headline-size: clamp(2rem, min(4.5vw, 7.2vh), 4.8rem); --rail-text-size: clamp(1.5rem, min(3vw, 4.8vh), 3rem); --rail-width: calc(1.25 * var(--rail-text-size)); color-scheme: dark; font-family: "Slant Test", ui-sans-serif, system-ui, sans-serif; }
       body { display: flex; min-height: 100vh; margin: 0; flex-direction: column; align-items: center; }
       main, .contacts { width: min(calc(90rem - 2 * var(--rail-width)), calc(100% - 2 * var(--rail-width) - 2rem)); }
       main { display: grid; flex: 1; padding: 3rem 0 4rem; gap: 3.5rem; }
@@ -17,26 +17,26 @@
       .story-row { display: flex; gap: 1.5rem; align-items: center; justify-content: end; }
       .story-row--left { justify-content: start; }
       .story-arrow { display: block; width: 2rem; height: 2rem; flex: 0 0 2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-      .story-arrow--left { color: #ff3ea5; transform: translateX(.5rem); }
-      .story-arrow--right { color: #42e8ff; }
-      .magenta, .cyan { font-style: normal; font-weight: 400; }
-      .magenta { color: #ff3ea5; font-variation-settings: "slnt" 10; }
-      .cyan { color: #42e8ff; font-variation-settings: "slnt" -14; }
+      .story-arrow--left { color: var(--data); transform: translateX(.5rem); }
+      .story-arrow--right { color: var(--music); }
+      .data, .music { font-style: normal; font-weight: 400; }
+      .data { color: var(--data); font-variation-settings: "slnt" 10; }
+      .music { color: var(--music); font-variation-settings: "slnt" -14; }
       .theme-toggle, .contact-link { display: grid; width: 2.75rem; height: 2.75rem; padding: 0; place-items: center; border: 1px solid currentColor; border-radius: 50%; color: inherit; }
       .theme-toggle { margin-top: 1.5rem; background: transparent; cursor: pointer; }
       .theme-toggle img, .contact-link img { width: 1.25rem; height: 1.25rem; filter: invert(1); }
       .contacts { display: flex; margin-bottom: 1.5rem; justify-content: center; gap: .75rem; }
-      .edge-rail { position: fixed; z-index: 1; top: 0; bottom: 0; display: flex; width: var(--rail-width); align-items: center; justify-content: center; color: #f5f5f5; font-size: var(--rail-text-size); font-style: normal; font-weight: 400; letter-spacing: -.05em; line-height: .82; text-decoration: none; font-variation-settings: "slnt" 0; transition: width .2s ease; }
+      .edge-rail { position: fixed; z-index: 1; top: 0; bottom: 0; display: flex; width: var(--rail-width); align-items: center; justify-content: center; color: var(--text); font-size: var(--rail-text-size); font-style: normal; font-weight: 400; letter-spacing: -.05em; line-height: .82; text-decoration: none; font-variation-settings: "slnt" 0; transition: width .2s ease; }
       .edge-rail:hover, .edge-rail:focus-visible { width: calc(2*var(--rail-width)); }
-      .edge-rail--left { left: 0; background: #ff3ea5; }
-      .edge-rail--right { right: 0; background: #00bcd4; }
+      .edge-rail--left { left: 0; background: var(--data); }
+      .edge-rail--right { right: 0; background: var(--music); }
       .edge-rail__label { display: grid; justify-items: center; }
       .edge-rail__letter { display: block; }
       .edge-rail__gap { height: .82em; }
-      html[data-theme="dark"] { color-scheme: dark; background: #111; color: #f5f5f5; }
-      html[data-theme="light"] { color-scheme: light; background: #fffdf8; color: #171512; }
+      html[data-theme="dark"] { color-scheme: dark; background: var(--background); color: var(--text); }
+      html[data-theme="light"] { color-scheme: light; background: var(--text); color: var(--background); }
       html[data-theme="light"] .theme-toggle img, html[data-theme="light"] .contact-link img { filter: none; }
-      html[data-theme="light"] .edge-rail { color: #171512; }
+      html[data-theme="light"] .edge-rail { color: var(--background); }
       @media (hover: none) { .edge-rail:hover { width: var(--rail-width); } }
       @media (max-width: 640px) { main { gap: 2.5rem; } }
     </style>
@@ -52,13 +52,13 @@
       <img src="Icons/sun-moon.svg" alt="" />
     </button>
     <main>
-      <h1>I am Sanket, an <span class="magenta">Aspiring Data Storyteller</span> and a <span class="cyan">Music Adjacent Wanderer</span></h1>
+      <h1>I am Sanket, an <span class="data">Aspiring Data Storyteller</span> and a <span class="music">Music Adjacent Wanderer</span></h1>
       <div class="story-row">
         <svg class="story-arrow story-arrow--left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
-        <p>I like finding the human story inside the numbers. As an analyst with a background in Maths, Stats, Cognition and UX Research, I’m now <span class="magenta">exploring DataViz, GIS, and Policy</span> as tools for making complex things clearer and perhaps a little more actionable.</p>
+        <p>I like finding the human story inside the numbers. As an analyst with a background in Maths, Stats, Cognition and UX Research, I’m now <span class="data">exploring DataViz, GIS, and Policy</span> as tools for making complex things clearer and perhaps a little more actionable.</p>
       </div>
       <div class="story-row story-row--left">
-        <p>Music has always been part of how I think and connect. I’ve worked as a <span class="cyan">collaborator</span> on recordings, short films, and research projects, and as a <span class="cyan">guide</span> for production, sound design, and music cognition. Next, I’m exploring <span class="cyan">creative coding</span> and making noises <span class="cyan">‘outside-the-box’</span>.</p>
+        <p>Music has always been part of how I think and connect. I’ve worked as a <span class="music">collaborator</span> on recordings, short films, and research projects, and as a <span class="music">guide</span> for production, sound design, and music cognition. Next, I’m exploring <span class="music">creative coding</span> and making noises <span class="music">‘outside-the-box’</span>.</p>
         <svg class="story-arrow story-arrow--right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
       </div>
     </main>
