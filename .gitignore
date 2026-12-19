@@ -3,3 +3,8 @@
 
 # Editor settings
 .vscode/
+
+# Generated site and local Python environment
+dist/
+.venv/
+__pycache__/
