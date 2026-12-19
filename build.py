@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-from datetime import date
 from html import escape
 from pathlib import Path
 import re
@@ -24,7 +23,7 @@ SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 def read_markdown(path: Path) -> tuple[dict[str, str], str]:
     """Return Python-Markdown metadata and rendered body HTML."""
     parser = markdown.Markdown(
-        extensions=["meta", "fenced_code", "tables", "sane_lists"]
+        extensions=["meta", "fenced_code", "tables", "sane_lists", "nl2br"]
     )
     body = parser.convert(path.read_text(encoding="utf-8"))
     metadata = {key: values[0].strip() for key, values in parser.Meta.items() if values}
@@ -43,12 +42,13 @@ def template(name: str, **values: str) -> str:
     return Template(source).substitute(values)
 
 
-def page(title: str, description: str, content: str) -> str:
+def page(title: str, description: str, content: str, section_links: str) -> str:
     return template(
         "base.html",
         page_title=escape(title),
         description=escape(description, quote=True),
         content=content,
+        section_links=section_links,
     )
 
 
@@ -69,35 +69,23 @@ def section_data(section_dir: Path) -> dict[str, str | int | Path]:
     return {
         "slug": section_dir.name,
         "title": required(metadata, "title", section_dir / "section.md"),
-        "description": metadata.get("description", "").strip(),
         "order": order,
         "body": body,
         "path": section_dir,
     }
 
 
-def post_data(post_dir: Path, section: dict[str, str | int | Path]) -> dict[str, str | Path | date | bool]:
+def post_data(post_dir: Path, section: dict[str, str | int | Path]) -> dict[str, str | Path | bool]:
     valid_slug(post_dir.name, post_dir)
     source = post_dir / "post.md"
     metadata, body = read_markdown(source)
     status = metadata.get("status", "published").strip().lower()
     if status not in {"published", "placeholder"}:
         raise ValueError(f"Status must be published or placeholder in {source}")
-    raw_date = metadata.get("date", "").strip()
-    published_on = None
-    if status == "published":
-        if not raw_date:
-            raise ValueError(f"Published posts need a Date field in {source}")
-        try:
-            published_on = date.fromisoformat(raw_date)
-        except ValueError as error:
-            raise ValueError(f"Use YYYY-MM-DD for Date in {source}") from error
     return {
         "slug": post_dir.name,
         "title": required(metadata, "title", source),
-        "summary": metadata.get("summary", "").strip(),
         "status": status,
-        "date": published_on,
         "body": body,
         "section_slug": str(section["slug"]),
         "section_title": str(section["title"]),
@@ -106,24 +94,9 @@ def post_data(post_dir: Path, section: dict[str, str | int | Path]) -> dict[str,
     }
 
 
-def post_label(post: dict[str, str | Path | date | bool]) -> str:
-    published_on = post["date"]
-    if isinstance(published_on, date):
-        return published_on.strftime("%B %d, %Y").replace(" 0", " ")
-    return "Placeholder"
-
-
-def post_row(post: dict[str, str | Path | date | bool]) -> str:
-    title = escape(str(post["title"]))
-    summary = escape(str(post["summary"]))
-    url = escape(str(post["url"]), quote=True)
-    return template(
-        "post-row.html",
-        title=title,
-        summary=f"<p>{summary}</p>" if summary else "",
-        url=url,
-        label=escape(post_label(post)),
-    )
+def folder_label(slug: str) -> str:
+    """Turn a section folder name into a readable navigation label."""
+    return " ".join(word.capitalize() for word in slug.split("-"))
 
 
 def write_page(path: Path, content: str) -> None:
@@ -131,7 +104,7 @@ def write_page(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def copy_post_assets(post: dict[str, str | Path | date | bool], destination: Path) -> None:
+def copy_post_assets(post: dict[str, str | Path | bool], destination: Path) -> None:
     source_dir = Path(str(post["source_dir"]))
     for item in source_dir.iterdir():
         if item.name == "post.md" or item.name.startswith("."):
@@ -152,7 +125,7 @@ def build() -> None:
     shutil.copy2(ROOT / "site.css", OUTPUT / "site.css")
 
     sections: list[dict[str, str | int | Path | list]] = []
-    posts: list[dict[str, str | Path | date | bool]] = []
+    posts: list[dict[str, str | Path | bool]] = []
     routes: set[str] = set()
 
     for section_dir in sorted(path for path in CONTENT.iterdir() if path.is_dir()):
@@ -172,37 +145,40 @@ def build() -> None:
             posts.append(post)
         section["posts"] = sorted(
             section_posts,
-            key=lambda item: (item["date"] is None, item["date"] or date.min, str(item["title"]).lower()),
-            reverse=True,
+            key=lambda item: str(item["title"]).casefold(),
         )
         sections.append(section)
 
     sections.sort(key=lambda item: (int(item["order"]), str(item["title"]).casefold()))
     posts.sort(
-        key=lambda item: (item["date"] is None, item["date"] or date.min, str(item["title"]).lower()),
-        reverse=True,
+        key=lambda item: str(item["title"]).casefold()
     )
 
     section_cards = "\n".join(
         template(
             "section-card.html",
             title=escape(str(section["title"])),
-            description=escape(str(section["description"])),
             url=f"/{section['slug']}/",
             count=str(len(section["posts"])),
             count_label="note" if len(section["posts"]) == 1 else "notes",
         )
         for section in sections
     )
-    recent_posts = [post for post in posts if post["status"] == "published"][:6]
-    recent_html = "\n".join(post_row(post) for post in recent_posts)
+    section_links = "\n".join(
+        template(
+            "nav-link.html",
+            title=escape(folder_label(str(section["slug"]))),
+            url=f"/{section['slug']}/",
+        )
+        for section in sections
+    )
     home_content = template(
         "home.html",
+        about_content=(TEMPLATES / "about.html").read_text(encoding="utf-8"),
         section_cards=section_cards,
-        recent_posts=recent_html,
-        recent_empty="<p class=\"archive-note\">Published writing will appear here.</p>" if not recent_posts else "",
     )
-    write_page(OUTPUT / "index.html", page("Notes and Ideas", "Notes, projects, and ideas by Sanket Dutta.", home_content))
+    about_description = "About Sanket Dutta, his work, interests, and current explorations."
+    write_page(OUTPUT / "index.html", page("About Me", about_description, home_content, section_links))
 
     for section in sections:
         slug = str(section["slug"])
@@ -211,41 +187,39 @@ def build() -> None:
                 "archive-post.html",
                 title=escape(str(post["title"])),
                 url=escape(str(post["url"]), quote=True),
-                label=escape(post_label(post)),
-                summary=f"<p>{escape(str(post['summary']))}</p>" if post["summary"] else "",
             )
             for post in section["posts"]
         )
         section_content = template(
             "section.html",
             title=escape(str(section["title"])),
-            description=escape(str(section["description"])),
             posts=section_posts_html,
             empty="<p class=\"archive-note\">Posts in this section will appear here.</p>" if not section["posts"] else "",
         )
         write_page(
             OUTPUT / slug / "index.html",
-            page(str(section["title"]), str(section["description"]), section_content),
+            page(str(section["title"]), "", section_content, section_links),
         )
 
     for post in posts:
         title = escape(str(post["title"]))
-        summary = escape(str(post["summary"]))
         post_content = template(
             "post.html",
             section_title=escape(str(post["section_title"])),
             section_url=f"/{post['section_slug']}/",
             title=title,
-            summary=f"<p class=\"post-excerpt\">{summary}</p>" if summary else "",
-            label=escape(post_label(post)),
             body=str(post["body"]),
         )
         output_dir = OUTPUT / str(post["section_slug"]) / str(post["slug"])
-        write_page(output_dir / "index.html", page(str(post["title"]), str(post["summary"]), post_content))
+        write_page(output_dir / "index.html", page(str(post["title"]), "", post_content, section_links))
         copy_post_assets(post, output_dir)
 
-    about_content = (TEMPLATES / "about.html").read_text(encoding="utf-8")
-    write_page(OUTPUT / "about.html", page("About Me", "About Sanket Dutta.", about_content))
+    write_page(OUTPUT / "about.html", page("About Me", about_description, home_content, section_links))
+    find_me_content = (TEMPLATES / "find-me.html").read_text(encoding="utf-8")
+    write_page(
+        OUTPUT / "find-me.html",
+        page("Find Me", "Contact details for Sanket Dutta.", find_me_content, section_links),
+    )
     print(f"Built {len(posts)} posts across {len(sections)} sections in {OUTPUT.relative_to(ROOT)}/")
 
 

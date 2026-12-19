@@ -8,11 +8,12 @@ Create a lowercase, hyphenated folder under `content/sections/`, then add a `sec
 
 ```text
 Title: New section
-Description: A short description shown on the site.
 Order: 6
 ```
 
-The `Order` field controls the section order on the home page.
+The `Order` field controls the section order in the topic directory. The site discovers section folders during every build. Their folder names become readable links in the desktop navigation and mobile menu, and their names also determine the section URLs. Rename a folder to update those links and URLs. The `Title` field controls the heading shown on the section page.
+
+The first page is the About page, followed by a directory of topics. Each topic page is a blog-style archive with links to individual posts. All section links are generated from the folders, so a new section appears in the navigation after the next build. Contact details live on the separate Find Me page.
 
 ## Add a post
 
@@ -20,13 +21,13 @@ Create a folder inside a section and add `post.md`:
 
 ```text
 Title: A clear post title
-Summary: A short description for post listings.
-Date: 2026-12-19
 
 Write the post in Markdown below the metadata.
 ```
 
-The date uses `YYYY-MM-DD`. For a visible placeholder, use `Status: placeholder` and omit the date. When it is ready to publish, remove the placeholder status and add a date. To add a video, paste YouTube iframe HTML into the Markdown file. Keep images in the post folder and reference them with relative paths.
+For a visible placeholder, use `Status: placeholder`. Placeholder posts appear in section archives and can be opened like regular posts. Posts are listed alphabetically by title. For YouTube videos, paste the embed iframe HTML into the Markdown file. Keep images in the post folder and reference them with relative paths.
+
+The Music section contains two video posts. Musings can hold poems, short prose, and parodies. Add each piece in its own folder with a `post.md` file.
 
 ## Build and preview
 
