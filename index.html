@@ -1,83 +1,124 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sanket Dutta</title>
-    <meta name="description" content="Data stories, music, and creative exploration by Sanket Dutta." />
-    <style>
-      @font-face { font-family: "Slant Test"; src: url("Fonts/slant-test.woff2") format("woff2"); font-style: oblique -15deg 15deg; }
-      :root { --background: black; --text: antiquewhite; --data: steelblue; --music: crimson; --body-size: clamp(1rem, min(1.5vw, 2.4vh), 1.2rem); --headline-size: clamp(2rem, min(4.5vw, 7.2vh), 4.8rem); --rail-text-size: clamp(1.5rem, min(3vw, 4.8vh), 3rem); --rail-width: calc(1.25 * var(--rail-text-size)); color-scheme: dark; font-family: "Slant Test", ui-sans-serif, system-ui, sans-serif; }
-      body { display: flex; min-height: 100vh; margin: 0; flex-direction: column; align-items: center; }
-      main, .contacts { width: min(calc(90rem - 2 * var(--rail-width)), calc(100% - 2 * var(--rail-width) - 2rem)); }
-      main { display: grid; flex: 1; padding: 3rem 0 4rem; gap: 3.5rem; }
-      h1 { margin: 0; font-size: var(--headline-size); font-weight: 400; line-height: .98; letter-spacing: -.05em; font-variation-settings: "slnt" 0; }
-      p { max-width: 46rem; margin: 0; font-size: var(--body-size); line-height: 1.65; font-variation-settings: "slnt" 0; }
-      .story-row:not(.story-row--left) p { justify-self: end; text-align: right; }
-      .story-row { display: flex; gap: 1.5rem; align-items: center; justify-content: end; }
-      .story-row--left { justify-content: start; }
-      .story-arrow { display: block; width: 2rem; height: 2rem; flex: 0 0 2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-      .story-arrow--left { color: var(--data); transform: translateX(.5rem); }
-      .story-arrow--right { color: var(--music); }
-      .data, .music { font-style: normal; font-weight: 400; }
-      .data { color: var(--data); font-variation-settings: "slnt" 10; }
-      .music { color: var(--music); font-variation-settings: "slnt" -14; }
-      .theme-toggle, .contact-link { display: grid; width: 2.75rem; height: 2.75rem; padding: 0; place-items: center; border: 1px solid currentColor; border-radius: 50%; color: inherit; }
-      .theme-toggle { margin-top: 1.5rem; background: transparent; cursor: pointer; }
-      .theme-toggle img, .contact-link img { width: 1.25rem; height: 1.25rem; filter: invert(1); }
-      .contacts { display: flex; margin-bottom: 1.5rem; justify-content: center; gap: .75rem; }
-      .edge-rail { position: fixed; z-index: 1; top: 0; bottom: 0; display: flex; width: var(--rail-width); align-items: center; justify-content: center; color: var(--text); font-size: var(--rail-text-size); font-style: normal; font-weight: 400; letter-spacing: -.05em; line-height: .82; text-decoration: none; font-variation-settings: "slnt" 0; transition: width .2s ease; }
-      .edge-rail:hover, .edge-rail:focus-visible { width: calc(2*var(--rail-width)); }
-      .edge-rail--left { left: 0; background: var(--data); }
-      .edge-rail--right { right: 0; background: var(--music); }
-      .edge-rail__label { display: grid; justify-items: center; }
-      .edge-rail__letter { display: block; }
-      .edge-rail__gap { height: .82em; }
-      html[data-theme="dark"] { color-scheme: dark; background: var(--background); color: var(--text); }
-      html[data-theme="light"] { color-scheme: light; background: var(--text); color: var(--background); }
-      html[data-theme="light"] .theme-toggle img, html[data-theme="light"] .contact-link img { filter: none; }
-      html[data-theme="light"] .edge-rail { color: var(--background); }
-      @media (hover: none) { .edge-rail:hover { width: var(--rail-width); } }
-      @media (max-width: 640px) { main { gap: 2.5rem; } }
-    </style>
+    <title>Sanket Dutta — Notes on Data, Music & Ideas</title>
+    <meta name="description" content="A personal blog by Sanket Dutta about data stories, policy, research, music, and creative exploration." />
+    <link rel="stylesheet" href="site.css" />
   </head>
   <body>
-    <a class="edge-rail edge-rail--left" href="charts-and-maps.html" aria-label="Open Charts and Maps">
-      <span class="edge-rail__label" aria-hidden="true"><span class="edge-rail__letter">C</span><span class="edge-rail__letter">H</span><span class="edge-rail__letter">A</span><span class="edge-rail__letter">R</span><span class="edge-rail__letter">T</span><span class="edge-rail__letter">S</span><span class="edge-rail__gap"></span><span class="edge-rail__letter">A</span><span class="edge-rail__letter">N</span><span class="edge-rail__letter">D</span><span class="edge-rail__gap"></span><span class="edge-rail__letter">M</span><span class="edge-rail__letter">A</span><span class="edge-rail__letter">P</span><span class="edge-rail__letter">S</span></span>
-    </a>
-    <a class="edge-rail edge-rail--right" href="arts-and-tracks.html" aria-label="Open Arts and Tracks">
-      <span class="edge-rail__label" aria-hidden="true"><span class="edge-rail__letter">A</span><span class="edge-rail__letter">R</span><span class="edge-rail__letter">T</span><span class="edge-rail__letter">S</span><span class="edge-rail__gap"></span><span class="edge-rail__letter">A</span><span class="edge-rail__letter">N</span><span class="edge-rail__letter">D</span><span class="edge-rail__gap"></span><span class="edge-rail__letter">T</span><span class="edge-rail__letter">R</span><span class="edge-rail__letter">A</span><span class="edge-rail__letter">C</span><span class="edge-rail__letter">K</span><span class="edge-rail__letter">S</span></span>
-    </a>
-    <button class="theme-toggle" type="button" aria-label="Toggle light mode" aria-pressed="true">
-      <img src="Icons/sun-moon.svg" alt="" />
-    </button>
-    <main>
-      <h1>I am Sanket, an <span class="data">Aspiring Data Storyteller</span> and a <span class="music">Music Adjacent Wanderer</span></h1>
-      <div class="story-row">
-        <svg class="story-arrow story-arrow--left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
-        <p>I like finding the human story inside the numbers. As an analyst with a background in Maths, Stats, Cognition and Human Computer Interaction, I’m now <span class="data">exploring DataViz, Policy and UX Research</span> as tools for making complex things clearer and perhaps a little more actionable.</p>
+    <header class="site-header">
+      <div class="masthead">
+        <a class="brand" href="index.html">Sanket Dutta</a>
+        <a class="header-contact" href="mailto:sanketdutta@gmail.com">Email</a>
+        <details class="mobile-menu">
+          <summary class="menu-button"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="sr-only">Menu</span></summary>
+          <nav class="mobile-menu__panel" aria-label="Mobile navigation">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="charts-and-maps.html#data-stories">Data Stories</a>
+            <a href="charts-and-maps.html#maps-policy">Maps &amp; Policy</a>
+            <a href="arts-and-tracks.html#music-sound">Music &amp; Sound</a>
+            <a href="topics.html">Topics</a>
+            <a href="about.html">About Me</a>
+            <a href="mailto:sanketdutta@gmail.com">Email</a>
+          </nav>
+        </details>
       </div>
-      <div class="story-row story-row--left">
-        <p>Music has always been part of how I think and connect. I’ve worked as a <span class="music">collaborator</span> on recordings, short films, and research projects, and as a <span class="music">guide</span> for production, sound design, and music cognition. Next, I’m exploring <span class="music">creative coding</span> and making noises <span class="music">‘outside-the-box’</span>.</p>
-        <svg class="story-arrow story-arrow--right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="charts-and-maps.html#data-stories">Data Stories</a>
+        <a href="charts-and-maps.html#maps-policy">Maps &amp; Policy</a>
+        <a href="arts-and-tracks.html#music-sound">Music &amp; Sound</a>
+        <a href="topics.html">Topics</a>
+        <a href="about.html">About Me</a>
+      </nav>
+    </header>
+
+    <main class="page-shell blog-layout">
+      <div class="blog-feed">
+        <article class="featured-post" aria-labelledby="latest-title">
+          <p class="eyebrow">Latest · Placeholder post</p>
+          <h1 id="latest-title"><a href="posts/human-story.html">Finding the human story inside the numbers</a></h1>
+          <p class="post-excerpt">A placeholder for a future note on data, analysis, and making complex things clearer.</p>
+          <a class="text-link" href="posts/human-story.html">Read placeholder&nbsp; →</a>
+        </article>
+
+        <section id="latest" aria-labelledby="more-title">
+          <div class="section-heading">
+            <h2 id="more-title">More notes</h2>
+            <p>Sample posts · coming soon</p>
+          </div>
+          <article class="post-row">
+            <div>
+              <h3><a href="posts/maps-policy.html">What maps can make visible</a></h3>
+              <p>A placeholder for writing about maps, place, and policy.</p>
+            </div>
+            <span class="post-meta">Placeholder</span>
+          </article>
+          <article class="post-row">
+            <div>
+              <h3><a href="posts/ux-cognition.html">Designing a clearer view of complex things</a></h3>
+              <p>A placeholder for notes on cognition, research, and how people make sense of information.</p>
+            </div>
+            <span class="post-meta">Placeholder</span>
+          </article>
+          <article class="post-row">
+            <div>
+              <h3><a href="posts/music-sound.html">Music as a way to think and connect</a></h3>
+              <p>A placeholder for stories about collaboration, sound, and music cognition.</p>
+            </div>
+            <span class="post-meta">Placeholder</span>
+          </article>
+          <article class="post-row">
+            <div>
+              <h3><a href="posts/creative-coding.html">Making noises outside the box</a></h3>
+              <p>A placeholder for experiments with creative coding and sound.</p>
+            </div>
+            <span class="post-meta">Placeholder</span>
+          </article>
+        </section>
       </div>
+
+      <aside class="blog-sidebar">
+        <section class="sidebar-section">
+          <p class="section-label">About Me</p>
+          <h2>Sanket Dutta</h2>
+          <a class="text-link" href="about.html">Read my story&nbsp; →</a>
+        </section>
+        <section class="sidebar-section" id="topics">
+          <p class="section-label">Topics</p>
+          <div class="topic-links">
+            <a class="topic-pill" href="topics.html#data-stories">Data Stories</a>
+            <a class="topic-pill" href="topics.html#maps-policy">Maps &amp; Policy</a>
+            <a class="topic-pill" href="topics.html#gis-maps">GIS &amp; Maps</a>
+            <a class="topic-pill" href="topics.html#ux-cognition">UX &amp; Cognition</a>
+            <a class="topic-pill" href="topics.html#music-sound">Music &amp; Sound</a>
+            <a class="topic-pill" href="topics.html#creative-coding">Creative Coding</a>
+          </div>
+          <p class="sidebar-more"><a class="text-link" href="topics.html">Browse all topics&nbsp; →</a></p>
+        </section>
+        <section class="sidebar-section">
+          <p class="section-label">Featured</p>
+          <div class="featured-list">
+            <a href="posts/human-story.html"><span class="post-meta">Placeholder</span><span class="featured-title">Finding the human story inside the numbers</span></a>
+            <a href="posts/music-sound.html"><span class="post-meta">Placeholder</span><span class="featured-title">Music as a way to think and connect</span></a>
+          </div>
+        </section>
+        <section class="sidebar-section">
+          <p class="section-label">Get in touch</p>
+          <p>Questions, collaborations, and good sounds are welcome.</p>
+          <a class="text-link" href="mailto:sanketdutta@gmail.com">Email Sanket&nbsp; →</a>
+        </section>
+      </aside>
     </main>
-    <footer class="contacts" aria-label="Contact links">
-      <a class="contact-link" href="https://github.com/Sanket-Dutta" aria-label="Sanket Dutta on GitHub">
-        <img src="Icons/git-compare-arrows.svg" alt="" />
-      </a>
-      <a class="contact-link" href="mailto:sanketdutta@gmail.com" aria-label="Email Sanket Dutta">
-        <img src="Icons/mail.svg" alt="" />
-      </a>
+
+    <footer class="site-footer">
+      <span>Sanket Dutta</span>
+      <nav class="footer-links" aria-label="Contact links">
+        <a href="https://github.com/Sanket-Dutta">GitHub</a>
+        <a href="mailto:sanketdutta@gmail.com">Email</a>
+      </nav>
     </footer>
-    <script>
-      const toggle = document.querySelector('.theme-toggle');
-      toggle.addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') !== 'dark';
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        toggle.setAttribute('aria-pressed', isDark);
-        toggle.setAttribute('aria-label', isDark ? 'Toggle light mode' : 'Toggle dark mode');
-      });
-    </script>
   </body>
 </html>
